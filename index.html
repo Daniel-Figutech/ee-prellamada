@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antes de tu llamada · Entrenador Estratega</title>
+<meta name="robots" content="noindex, nofollow">
+<!--
+  Landing de PREPARACIÓN previa a la llamada (se manda a mano a quien ya agendó).
+  Mobile-first · fondo blanco · al grano: headers + descripciones + prueba.
+  Highlight (efecto marcador) SOLO en palabras clave de los headers.
+  Fotos de Diego: locales en /assets (corregidas). Resto: CDN. Vídeos: CDN.
+-->
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1410; --body:#4A554F; --line:#E7EBE7;
+    --green:#34E27C; --green-d:#0BA557; --hl:rgba(52,226,124,.5);
+    --tint:#F5F8F5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:#fff;color:var(--body);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--ink);line-height:1.1;letter-spacing:-.02em;font-weight:700}
+  p{max-width:38ch}
+
+  /* highlight — pincelada hecha a mano que se pinta sola (solo en headers) */
+  .mark{position:relative;display:inline-block;isolation:isolate}
+  .mark .t{position:relative;z-index:2}
+  .mark .brush{
+    position:absolute;left:-.18em;right:-.18em;bottom:.04em;height:.82em;z-index:1;
+    transform:rotate(-1.4deg);pointer-events:none;overflow:visible;
+    clip-path:inset(0 0 0 0);
+  }
+  .mark .brush path{fill:var(--green);fill-opacity:.62}
+  .mark .brush .ink2{fill-opacity:.30}
+  /* progressive enhancement: si hay JS, arranca oculta y se pinta al entrar en pantalla */
+  .js .mark .brush{clip-path:inset(0 102% 0 0);transition:clip-path .8s cubic-bezier(.62,.02,.16,1)}
+  .js .mark.in .brush{clip-path:inset(0 -3% 0 0)}
+  @media (prefers-reduced-motion:reduce){
+    .js .mark .brush{clip-path:inset(0 0 0 0);transition:none}
+  }
+
+  /* top logo */
+  .top{display:flex;justify-content:center;padding:30px 0 6px}
+  .top img{width:52px;height:52px;border-radius:13px;display:block}
+
+  /* hero */
+  .hero{padding:30px 0 12px;text-align:center}
+  .hero h1{font-size:clamp(34px,9.2vw,52px);margin-bottom:18px}
+  .hero p{margin:0 auto;color:var(--body);font-size:19px}
+
+  /* video */
+  .video{
+    margin:26px 0 0;border-radius:20px;overflow:hidden;background:#0b0f0d;
+    border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(11,20,16,.5);
+  }
+  .video video{display:block;width:100%;height:auto}
+  .fallback{text-align:center;margin-top:12px;font-size:15px;color:#90998f}
+  .fallback a{color:var(--green-d);font-weight:600}
+
+  /* section */
+  .section{padding:64px 0 0;text-align:center}
+  .section h2{font-size:clamp(28px,7.2vw,42px);margin-bottom:14px}
+  .section .intro{margin:0 auto 34px;color:var(--body);font-size:19px}
+
+  /* case card */
+  .case{
+    text-align:left;background:#fff;border:1px solid var(--line);border-radius:26px;
+    padding:30px 24px;margin-bottom:22px;box-shadow:0 24px 50px -38px rgba(11,20,16,.45);
+  }
+  .case-head{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+  .case-head img.pic{width:60px;height:60px;border-radius:15px;object-fit:cover;object-position:top center;border:1px solid var(--line);flex:none}
+  .case-head .pic.mono{width:60px;height:60px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#34E27C,#0BA557);color:#06140C;font-family:'Space Grotesk';font-weight:700;font-size:28px;letter-spacing:-.02em}
+  .case-head h3{font-size:24px}
+  .case-head .role{color:var(--body);font-size:16px;margin-top:3px}
+  .stat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .stat .big{font-family:'Space Grotesk';font-weight:700;font-size:clamp(38px,11vw,50px);color:var(--green-d);letter-spacing:-.03em;line-height:1}
+  .stat .lab{color:var(--body);font-size:17px}
+  .case p.desc{font-size:18px;margin-bottom:22px;max-width:46ch}
+  .case p.desc b{color:var(--ink);font-weight:600}
+
+  /* media */
+  .media .video{margin-top:0;margin-bottom:18px}
+  .banner{aspect-ratio:3/2;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+  .banner img{width:100%;height:100%;object-fit:cover;object-position:54% 40%;display:block}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .duo .tile{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;border-radius:16px;border:1px solid var(--line);display:block}
+
+  /* phone screenshots (verticales, recortadas por arriba) */
+  .phone{max-width:300px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 22px 44px -30px rgba(11,20,16,.5);background:#000}
+  .phone img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .screens-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .screens-2 .phone{max-width:none}
+  /* captura cuadrada / post (sin recorte) */
+  .flat{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-top:14px;
+    box-shadow:0 22px 44px -32px rgba(11,20,16,.45)}
+  .flat img{display:block;width:100%;height:auto}
+
+  /* closing */
+  .closing{padding:64px 0 0;text-align:center}
+  .closing h2{font-size:clamp(28px,7.2vw,42px);margin-bottom:16px}
+  .closing p{margin:0 auto 16px;color:var(--body);font-size:19px;max-width:42ch}
+  .closing .sign{font-family:'Space Grotesk';font-weight:600;color:var(--ink);font-size:18px;margin-top:26px}
+  .pact{list-style:none;text-align:left;max-width:540px;margin:30px auto 0;display:grid;gap:13px}
+  .pact li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:18px 18px;box-shadow:0 18px 40px -34px rgba(11,20,16,.45)}
+  .pact .ck{flex:none;width:26px;height:26px;margin-top:2px}
+  .pact li p{margin:0;font-size:17px;color:var(--body)}
+  .pact li b{color:var(--ink);font-weight:600}
+  /* recuadro dibujado a mano (líneas discontinuas) */
+  .callout{position:relative;display:inline-flex;align-items:center;justify-content:center;
+    margin:36px auto 0;padding:22px 34px;text-align:center;
+    font-family:'Space Grotesk';font-weight:600;color:var(--ink);
+    font-size:clamp(20px,5.8vw,26px);line-height:1.2;transform:rotate(-.7deg)}
+  .callout .t{position:relative;z-index:2}
+  .callout .box{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+  .callout .box path{stroke:#0BA557}
+
+  .end{display:flex;justify-content:center;padding:54px 0 56px}
+  .end img{width:40px;height:40px;border-radius:10px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <img src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a18c3233e043d8258f5aa9d.png" alt="Entrenador Estratega">
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Antes de que hablemos, <span class="mark"><span class="t">mira esto.</span><svg class="brush" viewBox="0 0 320 50" preserveAspectRatio="none" aria-hidden="true"><path d="M4,18 C60,9 130,8 195,11 C250,13 288,9 316,15 C320,30 318,39 306,44 C245,50 150,44 86,45 C50,46 18,48 8,41 C1,34 0,23 4,18 Z"/><path class="ink2" d="M14,38 C100,35 210,37 302,35 C313,35 317,41 307,44 C220,49 110,47 28,46 C16,45 7,42 14,38 Z"/></svg></span></h1>
+    <p>Reservaste tu llamada. Tómate unos minutos con este vídeo. Es el punto de partida de lo que vamos a trabajar juntos.</p>
+    <div class="video">
+      <video controls playsinline preload="metadata">
+        <source src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1d9079d7322952d17a8e3b.mov">
+      </video>
+    </div>
+    <p class="fallback">¿No se reproduce? <a href="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1d9079d7322952d17a8e3b.mov" target="_blank" rel="noopener">Ábrelo aquí</a></p>
+  </section>
+
+  <!-- PRUEBA -->
+  <section class="section">
+    <h2>Entrenadores reales, <span class="mark"><span class="t">facturando ya.</span><svg class="brush" viewBox="0 0 320 50" preserveAspectRatio="none" aria-hidden="true"><path d="M4,18 C60,9 130,8 195,11 C250,13 288,9 316,15 C320,30 318,39 306,44 C245,50 150,44 86,45 C50,46 18,48 8,41 C1,34 0,23 4,18 Z"/><path class="ink2" d="M14,38 C100,35 210,37 302,35 C313,35 317,41 307,44 C220,49 110,47 28,46 C16,45 7,42 14,38 Z"/></svg></span></h2>
+    <p class="intro">El mismo sistema que vas a aplicar tú, funcionando ahora mismo.</p>
+
+    <!-- Diego -->
+    <article class="case">
+      <div class="case-head">
+        <img class="pic" src="assets/diego-avatar.jpg" style="object-position:32% 20%" alt="Diego">
+        <div>
+          <h3>Diego</h3>
+          <div class="role">CEO de Entrenador Estratega · Efecto Mariposa</div>
+        </div>
+      </div>
+      <div class="stat"><span class="big">37.630&nbsp;€</span><span class="lab">en los últimos 30 días</span></div>
+      <p class="desc">Diego montó este sistema antes que nadie y hoy vive de su negocio online. <b>El método que vas a aplicar tú es el suyo.</b></p>
+      <div class="media">
+        <figure class="banner"><img src="assets/diego-hotmart.jpg" alt="Diego en Hotmart Talks"></figure>
+        <div class="duo">
+          <img class="tile" src="assets/diego-marchante.jpg" style="object-position:center" alt="Diego con David Marchante">
+          <img class="tile" src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1dd0f9ff82912d65d77133.png" alt="Ingresos de los últimos 30 días: 37.630 €">
+        </div>
+      </div>
+    </article>
+
+    <!-- AGC Coach -->
+    <article class="case">
+      <div class="case-head">
+        <img class="pic" src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1d93f05a3e6e89b6205b7e.png" alt="AGC Coach">
+        <div>
+          <h3>AGC Coach</h3>
+          <div class="role">Entrenamiento online</div>
+        </div>
+      </div>
+      <div class="stat"><span class="big">8.000&nbsp;€</span><span class="lab">en su primer mes</span></div>
+      <p class="desc">Entró sin un sistema de captación montado. En treinta días hizo <b>8.000&nbsp;€</b>. No cambió de físico ni de seguidores. Cambió la forma de captar y vender.</p>
+      <div class="media">
+        <div class="video">
+          <video controls playsinline preload="metadata">
+            <source src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1d95662ca3957e92b1dedd.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </article>
+
+    <!-- Kaizen Due -->
+    <article class="case">
+      <div class="case-head">
+        <img class="pic" src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1d94032ca3957e92b1c27e.jpeg" alt="Kaizen Due">
+        <div>
+          <h3>Kaizen Due</h3>
+          <div class="role">Entrenamiento online</div>
+        </div>
+      </div>
+      <div class="stat"><span class="big">2.500&nbsp;€</span><span class="lab">en 2 semanas</span></div>
+      <p class="desc">Empezó con <b>2.500&nbsp;€</b> en quince días. Y dejó de malvender sesiones sueltas: ahora cierra <b>planes anuales por encima de 1.450&nbsp;€</b> y semestrales.</p>
+      <div class="media">
+        <div class="video">
+          <video controls playsinline preload="metadata">
+            <source src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1d9566ff82912d65d20877.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="flat">
+          <img src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1dd6c25a3e6e89b6266e49.png" alt="Kaizen Due anunciándolo en Skool">
+        </div>
+        <div class="screens-2">
+          <div class="phone"><img src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1dd6a72ca3957e92b7dc10.png" alt="Pago en Stripe"></div>
+          <div class="phone"><img src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a1dd6a72ca3957e92b7dc0f.png" alt="Pago en Stripe"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CIERRE: accountability -->
+  <section class="closing">
+    <h2>Reserva tu hueco <span class="mark"><span class="t">y acude.</span><svg class="brush" viewBox="0 0 320 50" preserveAspectRatio="none" aria-hidden="true"><path d="M4,18 C60,9 130,8 195,11 C250,13 288,9 316,15 C320,30 318,39 306,44 C245,50 150,44 86,45 C50,46 18,48 8,41 C1,34 0,23 4,18 Z"/><path class="ink2" d="M14,38 C100,35 210,37 302,35 C313,35 317,41 307,44 C220,49 110,47 28,46 C16,45 7,42 14,38 Z"/></svg></span></h2>
+    <p>Hablamos con muchos entrenadores cada semana y los huecos son contados. El tuyo ya está reservado, así que te pedimos tres cosas antes de vernos.</p>
+    <ul class="pact">
+      <li>
+        <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#34E27C"/><path d="M7 12.4l3.2 3.2L17 9" fill="none" stroke="#06140C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><b>Preséntate a la hora.</b> Ese hueco lo bloqueamos para ti y se lo quitamos a otra persona.</p>
+      </li>
+      <li>
+        <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#34E27C"/><path d="M7 12.4l3.2 3.2L17 9" fill="none" stroke="#06140C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><b>Resérvalo solo si vas en serio.</b> No buscamos llenar la agenda, buscamos a quien de verdad quiere mover su negocio.</p>
+      </li>
+      <li>
+        <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#34E27C"/><path d="M7 12.4l3.2 3.2L17 9" fill="none" stroke="#06140C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><b>Si no podemos ayudarte, te lo decimos.</b> A la cara, sin rodeos y sin venderte nada.</p>
+      </li>
+    </ul>
+    <div class="callout"><span class="t">Quien reserva, aparece.</span><svg class="box" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M15,11 C100,5 210,8 305,12 C311,33 309,66 304,87 C220,92 108,89 13,84 C8,60 9,33 15,11 Z" fill="none" stroke="#0BA557" stroke-width="2" stroke-dasharray="8 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="sign">Nos vemos en la llamada. Daniel y Diego.</div>
+  </section>
+
+  <div class="end">
+    <img src="https://assets.cdn.filesafe.space/ZKd7MIFEBJSi0x96MpDY/media/6a18c3233e043d8258f5aa9d.png" alt="Entrenador Estratega">
+  </div>
+
+</div>
+
+<script>
+  // La pincelada se pinta sola cuando el header entra en pantalla.
+  (function(){
+    var marks = Array.prototype.slice.call(document.querySelectorAll('.mark'));
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches){
+      marks.forEach(function(m){ m.classList.add('in'); });
+      return;
+    }
+    if (!('IntersectionObserver' in window)){
+      marks.forEach(function(m){ m.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.7 });
+    marks.forEach(function(m){ io.observe(m); });
+  })();
+</script>
+</body>
+</html>
